@@ -9,21 +9,21 @@ sudo wget https://storage.googleapis.com/git-repo-downloads/repo -O /usr/local/b
 ```
 Then in the desired directory, initialize the git repositories:
 ```
-repo init -u https://github.com/TheComputerGuy96/android.git -b 
+repo init -u https://github.com/TheComputerGuy96/android.git -b aosp-6.0
 ```
 Do a repo sync to download all the sources:
 ```
 repo sync
 ```
 Then extract proprietary libraries and apply patches:
-
-cd device/samsung/i9082
-./extract-files.sh
-cd PATCHES
-./patch
-cd ../../../
+```
+chmod +x device/samsung/kylepro/patch
+device/samsung/kylepro/patch
+patch -p1 < device/samsung/kylepro/AOSP\ 6.0\ patches.diff
+patch -p1 < device/samsung/kylepro/misc/*.patch
+```
 Finally, build the ROM:
-
+```
 . build/envsetup.sh
-lunch aosp_i9082-userdebug
-make -j8 otapackage
+brunch kylepro
+```
