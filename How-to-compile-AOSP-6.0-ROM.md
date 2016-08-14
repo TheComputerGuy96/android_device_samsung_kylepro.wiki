@@ -1,4 +1,4 @@
-The following command should be used to install required packages:
+The following commands should be used to install required packages:
 ## For Ubuntu 14.04
 ```
 sudo apt-get update
